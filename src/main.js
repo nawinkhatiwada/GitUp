@@ -1,7 +1,7 @@
 // Entry point: run features on load and after GitHub's client-side navigations.
 (() => {
   const G = globalThis.GitUp;
-  const features = [G.prBranches, G.prListBranches, G.actionsBranches].filter(Boolean);
+  const features = [G.prBranches, G.prListBranches, G.actionsBranches, G.refCopy, G.fileDownload].filter(Boolean);
 
   let timer = null;
   function run() {

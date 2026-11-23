@@ -147,40 +147,76 @@
     return found;
   }
 
-  function processRow(row, a, pr) {
-    let widget = row.querySelector(`.${WIDGET}`);
-    if (widget && widget.dataset.key === pr.key) return; // already done / in flight
-    widget?.remove();
-
-    widget = document.createElement('span');
-    widget.className = `${WIDGET} gitup-row-branches--loading`;
-    widget.dataset.gitup = '';
-    widget.dataset.key = pr.key;
-    widget.textContent = '…';
-    widget.title = 'GitUp: loading branches';
-
+  /**
+   * Where the widget belongs: right after the checks counter ("✓ 4/4"), else
+   * after the "opened … by user" part of the meta line. (The very end of the
+   * meta line can be a stretched flex slot that sits at the far right.)
+   */
+  function slot(row, a, pr) {
     const meta = findMetaLine(row, a, pr.num);
     if (meta) {
-      widget.classList.add('gitup-row-branches--meta');
       const checks = findChecks(meta);
-      if (checks) checks.insertAdjacentElement('afterend', widget);
-      else meta.appendChild(widget);
-    } else {
-      const heading = a.closest('h1, h2, h3, h4');
-      const target = heading && row.contains(heading) ? heading : a;
-      target.insertAdjacentElement('afterend', widget);
-    }
-
-    getBranches(pr).then((info) => {
-      if (!widget.isConnected || widget.dataset.key !== pr.key) return;
-      widget.classList.remove('gitup-row-branches--loading');
-      widget.removeAttribute('title');
-      if (!info) {
-        widget.hidden = true; // keep the marker so we don't refetch on every DOM change
-        return;
+      if (checks) return { after: checks, meta: true, checks: true };
+      const time = meta.querySelector('relative-time, time');
+      if (time) {
+        let item = time;
+        while (item.parentElement && item.parentElement !== meta) item = item.parentElement;
+        return { after: item, meta: true, checks: false };
       }
-      widget.replaceChildren(...G.buildBranchPair(info, { compact: true }));
-    });
+      return { inside: meta, meta: true, checks: false };
+    }
+    const heading = a.closest('h1, h2, h3, h4');
+    return { after: heading && row.contains(heading) ? heading : a, meta: false, checks: false };
+  }
+
+  function place(widget, where) {
+    widget.classList.toggle('gitup-row-branches--meta', where.meta);
+    if (where.after) {
+      if (where.after.nextElementSibling !== widget) where.after.insertAdjacentElement('afterend', widget);
+    } else if (where.inside.lastElementChild !== widget) {
+      where.inside.appendChild(widget);
+    }
+  }
+
+  // GitHub renders the checks status a moment after the row. Rather than show
+  // the branches somewhere and then jump, wait (briefly) for the counter.
+  const CHECKS_GRACE_MS = 1500;
+  const state = new Map(); // pr.key -> { seen, info }  (info: undefined = loading)
+  const rerun = (ms = 0) => setTimeout(() => G.prListBranches.run(), ms);
+
+  function processRow(row, a, pr) {
+    let widget = row.querySelector(`.${WIDGET}`);
+    if (widget && widget.dataset.key === pr.key) {
+      place(widget, slot(row, a, pr)); // keep it next to the checks if they re-render
+      return;
+    }
+    widget?.remove();
+
+    let st = state.get(pr.key);
+    if (!st) {
+      st = { seen: Date.now(), info: undefined };
+      state.set(pr.key, st);
+      getBranches(pr).then((info) => {
+        st.info = info;
+        rerun();
+      });
+      rerun(CHECKS_GRACE_MS + 50);
+    } else if (st.info && Date.now() - st.seen > 10000) {
+      // Back on the list after navigating away: give the checks time again.
+      st.seen = Date.now();
+      rerun(CHECKS_GRACE_MS + 50);
+    }
+    if (!st.info) return; // still loading, or nothing to show
+
+    const where = slot(row, a, pr);
+    if (!where.checks && Date.now() - st.seen < CHECKS_GRACE_MS) return;
+
+    widget = document.createElement('span');
+    widget.className = WIDGET;
+    widget.dataset.gitup = '';
+    widget.dataset.key = pr.key;
+    widget.append(...G.buildBranchPair(st.info, { compact: true }));
+    place(widget, where);
   }
 
   G.prListBranches = {

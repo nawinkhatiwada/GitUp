@@ -72,13 +72,13 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--fgColor-muted, #656d76);
+  color: var(--fgColor-success, #1a7f37);
   cursor: pointer;
   vertical-align: middle;
 }
 .gitup-copy-btn:hover {
-  color: var(--fgColor-accent, #0969da);
-  background: var(--bgColor-neutral-muted, rgba(175, 184, 193, 0.2));
+  color: var(--fgColor-success, #1a7f37);
+  background: var(--bgColor-success-muted, rgba(74, 194, 107, 0.15));
 }
 .gitup-copy-btn:focus-visible {
   outline: 2px solid var(--focus-outlineColor, #0969da);
@@ -138,7 +138,6 @@ h4 + .gitup-row-branches {
 }
 .gitup-row-branches .gitup-chip { max-width: 260px; }
 .gitup-row-branches .gitup-copy-btn { width: 20px; height: 20px; margin-left: 0; }
-.gitup-row-branches--loading { color: var(--fgColor-muted, #656d76); }
 
 /* Placed at the end of the row's meta line, after the checks status */
 .gitup-row-branches--meta {
@@ -271,4 +270,72 @@ h4 + .gitup-row-branches {
 }
 .gitup-hidden {
   display: none !important;
+}
+
+/* ---- Repo branch/tag picker + /branches, /tags ------------------------- */
+.gitup-ref-copy--menu,
+.gitup-ref-copy--menu:hover {
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.55;
+}
+.gitup-ref-item:hover .gitup-ref-copy--menu,
+.gitup-ref-copy--menu:focus-visible,
+.gitup-ref-copy--menu.gitup-copy-btn--done {
+  opacity: 1;
+}
+.gitup-ref-copy--menu svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- Repo file list: download button ------------------------------------ */
+.gitup-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0 0 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fgColor-muted, #656d76);
+  cursor: pointer;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+.gitup-dl-row:hover .gitup-dl-btn,
+.gitup-dl-btn:focus-visible,
+.gitup-dl-btn--busy,
+.gitup-dl-btn--done {
+  opacity: 1;
+}
+.gitup-dl-btn:hover {
+  color: var(--fgColor-accent, #0969da);
+  background: var(--bgColor-accent-muted, rgba(84, 174, 255, 0.15));
+}
+.gitup-dl-btn:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, #0969da);
+  outline-offset: 1px;
+}
+.gitup-dl-btn--busy {
+  cursor: progress;
+  animation: gitup-dl-pulse 0.8s ease-in-out infinite alternate;
+}
+.gitup-dl-btn--done,
+.gitup-dl-btn--done:hover {
+  color: var(--fgColor-success, #1a7f37);
+}
+@keyframes gitup-dl-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
 }

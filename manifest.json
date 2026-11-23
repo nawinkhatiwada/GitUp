@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "GitUp – Pro tools for GitHub",
   "short_name": "GitUp",
-  "version": "1.0.0",
-  "description": "Copy PR base/head branches in one click, see branches on PR lists, and branch/tag chips in GitHub Actions.",
+  "version": "1.2.0",
+  "description": "Copy PR branches in one click, see branches on PR lists, branch/tag chips in GitHub Actions, and download files from repo lists.",
   "homepage_url": "https://github.com/nawinkhatiwada/GitUp",
   "icons": {
     "16": "icons/icon16.png",
@@ -22,6 +22,8 @@
         "src/features/pr-branches.js",
         "src/features/pr-list-branches.js",
         "src/features/actions-branches.js",
+        "src/features/ref-copy.js",
+        "src/features/file-download.js",
         "src/main.js"
       ],
       "css": [

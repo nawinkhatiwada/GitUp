@@ -38,6 +38,10 @@
 - Branches are green and tags are amber. Tag-triggered runs also show the branch the tag points into:
   `v1.2.0 ⧉ on ⑂ main ⧉`.
 
+### Repo file lists
+- Every file in a repo's file list (root and any folder) gets a download button, so you can save it without opening
+  the file first. It works on private repos too, using your existing session.
+
 Copying shows a checkmark and a toast. Styling follows GitHub's own theme, so light and dark mode both work.
 
 ## Install
