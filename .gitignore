@@ -1,3 +1,4 @@
 dist/
 .DS_Store
 store/Screenshot*.png
+!store/screenshot-[0-9]*.png
