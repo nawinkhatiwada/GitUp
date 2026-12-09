@@ -47,7 +47,7 @@ Copying shows a checkmark and a toast. Styling follows GitHub's own theme, so li
 ## Install
 
 ### Chrome Web Store
-_Coming soon._ The link will be added here once the listing is approved.
+[Install GitUp from the Chrome Web Store](https://chromewebstore.google.com/detail/hbgdpcpbmnfanijdfgplmladldbeccgd)
 
 ### From source
 1. Download or clone this repo:
