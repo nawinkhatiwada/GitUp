@@ -124,13 +124,13 @@
     const text = document.createElement('span');
     text.className = 'gitup-chip-text';
     text.textContent = ref.label;
-    name.appendChild(text);
+    name.append(text, G.createCopyButton(ref.branch, role === 'base' ? 'base branch' : 'head branch'));
 
-    wrap.append(name, G.createCopyButton(ref.branch, role === 'base' ? 'base branch' : 'head branch'));
+    wrap.appendChild(name);
     return wrap;
   }
 
-  /** Nodes for "<base> [copy] ← <head> [copy]". */
+  /** Nodes for "[<base> copy] ← [<head> copy]". */
   G.buildBranchPair = (info, { compact = false } = {}) => {
     const arrow = document.createElement('span');
     arrow.className = 'gitup-arrow';

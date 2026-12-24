@@ -148,22 +148,40 @@
   }
 
   /**
+   * GitHub nests the meta line in wrappers that stretch across the row; anything
+   * placed next to those ends up at the far right. Step into them until we reach
+   * the element that directly holds the line's parts.
+   */
+  function unwrapLine(meta) {
+    let line = meta;
+    for (;;) {
+      const kids = [...line.children].filter((el) => !G.isOurs(el));
+      const hasOwnText = (el) => [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
+      if (kids.length !== 1 || hasOwnText(line) || hasOwnText(kids[0]) || !kids[0].childElementCount) return line;
+      line = kids[0];
+    }
+  }
+
+  /** Last part of the line showing something (skips empty slots and loading placeholders). */
+  function lastVisiblePart(line) {
+    const shows = (el) => /[^\s·•]/.test(el.textContent || '') || !!el.querySelector('svg');
+    return [...line.children].filter((el) => !G.isOurs(el) && shows(el)).pop() || null;
+  }
+
+  /**
    * Where the widget belongs: right after the checks counter ("✓ 4/4"), else
-   * after the "opened … by user" part of the meta line. (The very end of the
-   * meta line can be a stretched flex slot that sits at the far right.)
+   * after the last visible part of the meta line ("Review required", or
+   * "opened … by user" when there is no review status).
    */
   function slot(row, a, pr) {
     const meta = findMetaLine(row, a, pr.num);
     if (meta) {
       const checks = findChecks(meta);
       if (checks) return { after: checks, meta: true, checks: true };
-      const time = meta.querySelector('relative-time, time');
-      if (time) {
-        let item = time;
-        while (item.parentElement && item.parentElement !== meta) item = item.parentElement;
-        return { after: item, meta: true, checks: false };
-      }
-      return { inside: meta, meta: true, checks: false };
+      const line = unwrapLine(meta);
+      const last = lastVisiblePart(line);
+      if (last) return { after: last, meta: true, checks: false };
+      return { inside: line, meta: true, checks: false };
     }
     const heading = a.closest('h1, h2, h3, h4');
     return { after: heading && row.contains(heading) ? heading : a, meta: false, checks: false };

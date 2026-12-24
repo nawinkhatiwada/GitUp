@@ -136,8 +136,7 @@ h4 + .gitup-row-branches {
   display: flex;
   margin-left: 0;
 }
-.gitup-row-branches .gitup-chip { max-width: 260px; }
-.gitup-row-branches .gitup-copy-btn { width: 20px; height: 20px; margin-left: 0; }
+.gitup-row-branches .gitup-chip { max-width: 280px; }
 
 /* Placed at the end of the row's meta line, after the checks status */
 .gitup-row-branches--meta {
@@ -158,12 +157,11 @@ h4 + .gitup-row-branches {
   color: var(--fgColor-muted, #656d76);
 }
 .gitup-row-branches--meta .gitup-chip {
-  max-width: 220px;
+  max-width: 240px;
   padding: 0 4px;
   gap: 3px;
 }
 .gitup-row-branches--meta svg { width: 12px; height: 12px; }
-.gitup-row-branches--meta .gitup-copy-btn { width: 18px; height: 18px; }
 
 .gitup-row-branches--meta .gitup-ref,
 .gitup-row-branches--meta .gitup-chip,
@@ -177,7 +175,7 @@ h4 + .gitup-row-branches {
   display: inline-flex !important;
   align-items: center;
   gap: 3px;
-  max-width: 260px;
+  max-width: min(280px, 100%);
   padding: 0 6px !important;
   border-radius: 6px !important;
   font-family: var(--fontStack-monospace, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
@@ -224,7 +222,41 @@ h4 + .gitup-row-branches {
   height: 12px;
 }
 
-/* "on ⑂ main ⧉" after a tag */
+/* Copy button inside a branch/tag chip: takes the chip's own colour */
+.gitup-chip .gitup-copy-btn,
+.gitup-actions-ref .gitup-copy-btn {
+  width: 18px;
+  height: 18px;
+  margin: 0 -3px 0 0;
+  border-radius: 4px;
+  color: inherit;
+}
+.gitup-chip .gitup-copy-btn:hover,
+.gitup-actions-ref .gitup-copy-btn:hover {
+  color: inherit;
+  background: rgba(127, 127, 127, 0.22) !important;
+}
+.gitup-chip .gitup-copy-btn:focus-visible,
+.gitup-actions-ref .gitup-copy-btn:focus-visible {
+  outline-offset: -2px; /* the chip clips its overflow */
+}
+.gitup-actions-ref > :not(.gitup-copy-btn):not(svg) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Our chips can sit inside GitHub's checks status, which colours every icon in
+   it green. Keep our icons (branch, arrow, copy) in their own text colour. */
+.gitup-chip svg,
+.gitup-arrow svg,
+.gitup-actions-ref .gitup-copy-btn svg {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+/* "on [⑂ main ⧉]" after a tag */
 .gitup-actions-on {
   display: inline-flex;
   align-items: center;
@@ -243,7 +275,7 @@ h4 + .gitup-row-branches {
 .gitup-actions-on .gitup-chip {
   padding: 0 4px;
   gap: 3px;
-  max-width: 200px;
+  max-width: 220px;
   color: var(--fgColor-success, #1a7f37);
   background: var(--bgColor-success-muted, rgba(74, 194, 107, 0.15));
 }

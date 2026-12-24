@@ -32,11 +32,22 @@
     );
   }
 
-  // If the label sits inside a CSS-truncation wrapper, put the button outside it.
+  // If the label sits inside a CSS-truncation wrapper, treat the wrapper as the label's outer edge.
   function insertionPoint(el) {
     const parent = el.parentElement;
     if (parent && /truncate/i.test(parent.className) && parent.childElementCount === 1) return parent;
     return el;
+  }
+
+  /** Bare text can't shrink with an ellipsis next to the copy button; give it an element. */
+  function wrapBareText(el) {
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue.trim()) continue;
+      const span = document.createElement('span');
+      span.className = 'gitup-chip-text';
+      node.replaceWith(span);
+      span.appendChild(node);
+    }
   }
 
   const smallCopy = (text, what) => {
@@ -112,7 +123,7 @@
     const t = document.createElement('span');
     t.className = 'gitup-chip-text';
     t.textContent = name;
-    chip.appendChild(t);
+    chip.append(t, smallCopy(name, 'branch'));
     return chip;
   }
 
@@ -138,7 +149,8 @@
       if (!refs.tags.includes(ref) || refs.branches.includes(ref)) return;
       markTag(chipEl, btn, ref);
     }
-    if (!refs.branches.length || btn.nextElementSibling?.classList.contains('gitup-actions-on')) return;
+    const after = insertionPoint(chipEl);
+    if (!refs.branches.length || after.nextElementSibling?.classList.contains('gitup-actions-on')) return;
 
     // Prefer the default-ish branches first.
     const order = (b) => ['main', 'master', 'dev', 'develop'].indexOf(b) >>> 0;
@@ -151,7 +163,7 @@
     label.className = 'gitup-actions-on-label';
     label.textContent = 'on';
     on.appendChild(label);
-    for (const b of branches.slice(0, MAX_ON_BRANCHES)) on.append(branchChip(b), smallCopy(b, 'branch'));
+    for (const b of branches.slice(0, MAX_ON_BRANCHES)) on.appendChild(branchChip(b));
     if (branches.length > MAX_ON_BRANCHES) {
       const more = document.createElement('span');
       more.className = 'gitup-actions-more';
@@ -159,7 +171,7 @@
       more.title = branches.slice(MAX_ON_BRANCHES).join('\n');
       on.appendChild(more);
     }
-    btn.insertAdjacentElement('afterend', on);
+    after.insertAdjacentElement('afterend', on);
   }
 
   // ---- runs list: render directly under the run title ------------------
@@ -206,9 +218,9 @@
     const text = document.createElement('span');
     text.className = 'gitup-chip-text'; // ellipsis for long names
     text.textContent = ref;
-    chip.appendChild(text);
     const btn = smallCopy(ref, 'branch');
-    wrap.append(chip, btn);
+    chip.append(text, btn);
+    wrap.appendChild(chip);
     target.insertAdjacentElement('afterend', wrap);
 
     insertionPoint(el).classList.add('gitup-hidden'); // hide GitHub's side-column label
@@ -240,7 +252,8 @@
 
         el.classList.add('gitup-actions-ref');
         const btn = smallCopy(ref, 'branch');
-        insertionPoint(el).insertAdjacentElement('afterend', btn);
+        wrapBareText(el);
+        el.appendChild(btn);
         resolveTag(el, el, btn, ref, repo, isTag).catch(() => {});
       }
     },
