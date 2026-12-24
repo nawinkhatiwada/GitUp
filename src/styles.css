@@ -371,3 +371,167 @@ h4 + .gitup-row-branches {
   from { opacity: 0.35; }
   to { opacity: 1; }
 }
+
+/* ---- /branches/all: "Filter by" ----------------------------------------- */
+.gitup-bf {
+  position: relative;
+  display: inline-block;
+  align-self: center;
+  order: 10; /* GitHub's header reorders its items; stay after the title */
+  margin-left: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.gitup-bf [hidden],
+.gitup-bf-out[hidden] { display: none !important; }
+.gitup-bf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--borderColor-default, #d0d7de);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--fgColor-default, #1f2328);
+  background: var(--bgColor-muted, #f6f8fa);
+  cursor: pointer;
+}
+.gitup-bf-icon,
+.gitup-bf-caret,
+.gitup-bf-check { display: inline-flex; }
+.gitup-bf-btn .gitup-bf-icon { color: var(--fgColor-muted, #656d76); }
+.gitup-bf-btn .gitup-bf-icon:last-child { transition: transform 0.15s ease; }
+.gitup-bf-btn[aria-expanded="true"] .gitup-bf-icon:last-child { transform: rotate(180deg); }
+.gitup-bf-tag .gitup-bf-icon svg,
+.gitup-bf-caret svg { width: 12px; height: 12px; }
+.gitup-bf-btn:hover { border-color: var(--borderColor-emphasis, #818b98); }
+.gitup-bf button:focus-visible,
+.gitup-bf-out button:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, #0969da);
+  outline-offset: -2px;
+}
+.gitup-bf-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 100;
+  display: flex;
+  overflow: hidden; /* keep row highlights inside the rounded corners */
+  border: 1px solid var(--borderColor-default, #d0d7de);
+  border-radius: 8px;
+  color: var(--fgColor-default, #1f2328);
+  background: var(--overlay-bgColor, var(--bgColor-default, #fff));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.gitup-bf-col {
+  box-sizing: border-box;
+  width: 230px;
+}
+.gitup-bf-choices {
+  max-height: 320px;
+  overflow-y: auto;
+  border-left: 1px solid var(--borderColor-muted, #d8dee4);
+}
+.gitup-bf-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.gitup-bf-choices .gitup-bf-item + .gitup-bf-item { border-top: 1px solid var(--borderColor-muted, #d8dee4); }
+.gitup-bf-item:hover,
+.gitup-bf-item[aria-expanded="true"] { background: var(--bgColor-neutral-muted, rgba(129, 139, 152, 0.15)); }
+.gitup-bf-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  color: var(--fgColor-muted, #656d76);
+}
+.gitup-bf-caret { color: var(--fgColor-muted, #656d76); }
+.gitup-bf-check { flex: none; width: 14px; }
+.gitup-bf-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gitup-bf-note {
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--fgColor-muted, #656d76);
+}
+
+/* Active filters + results, below the search box */
+.gitup-bf-out { margin-top: 8px; font-size: 13px; }
+.gitup-bf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.gitup-bf-active { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.gitup-bf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--fgColor-accent, #0969da);
+  background: var(--bgColor-accent-muted, rgba(84, 174, 255, 0.15));
+  cursor: pointer;
+}
+.gitup-bf-link {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--fgColor-accent, #0969da);
+  background: none;
+  cursor: pointer;
+}
+.gitup-bf-tag:hover,
+.gitup-bf-link:hover { text-decoration: underline; }
+.gitup-bf-status { color: var(--fgColor-muted, #656d76); }
+.gitup-bf-results {
+  overflow-x: auto;
+  border: 1px solid var(--borderColor-default, #d0d7de);
+  border-radius: 6px;
+}
+.gitup-bf-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.gitup-bf-table th,
+.gitup-bf-table td {
+  padding: 10px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+.gitup-bf-table th {
+  font-size: 12px;
+  color: var(--fgColor-muted, #656d76);
+  background: var(--bgColor-muted, #f6f8fa);
+}
+.gitup-bf-table td { border-top: 1px solid var(--borderColor-muted, #d8dee4); }
+.gitup-bf-table .gitup-chip { vertical-align: middle; font-size: 12px; line-height: 22px; }
+.gitup-bf-table .gitup-chip a { color: inherit; }
+.gitup-bf-muted { color: var(--fgColor-muted, #656d76); }
+.gitup-bf-empty { margin: 0; padding: 24px; text-align: center; color: var(--fgColor-muted, #656d76); }

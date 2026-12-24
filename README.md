@@ -42,6 +42,12 @@
 - Every file in a repo's file list (root and any folder) gets a download button, so you can save it without opening
   the file first. It works on private repos too, using your existing session.
 
+### Branches page
+- A **Filter by** menu next to the title on the **Branches**, **Active**, **Stale** and **All** views filters by creator,
+  last commit author, last update and name prefix, across every page of that view. The search box narrows the results too.
+- Creators come from the repo's Activity page and load only when you use **Created by**. Very old branches may show as
+  "Unknown".
+
 Copying shows a checkmark and a toast. Styling follows GitHub's own theme, so light and dark mode both work.
 
 ## Install
@@ -75,6 +81,7 @@ src/branches.js                   PR base/head detection + branch chip rendering
 src/features/pr-branches.js       PR base/head bar
 src/features/pr-list-branches.js  base/head per row on PR lists
 src/features/actions-branches.js  Actions branch copy buttons
+src/features/branch-filter.js     "Filter by" on the Branches page
 src/main.js                       runs features on load + GitHub SPA navigation
 src/styles.css
 ```
