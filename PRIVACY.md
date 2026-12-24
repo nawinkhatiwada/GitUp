@@ -1,17 +1,24 @@
 # GitUp — Privacy Policy
 
-_Last updated: 2026-11-12_
+_Last updated: 2026-12-24_
 
-GitUp is a browser extension that adds branch information and copy buttons to github.com.
+GitUp is a browser extension that adds branch information, copy buttons, branch filters and file download buttons to
+github.com.
 
 ## What GitUp does with data
 
 - **Runs only on `https://github.com/*`.** It reads the GitHub page you are viewing to find branch and tag names.
-- **Talks only to github.com.** To show branches on PR lists and for tag-triggered Actions runs, it requests pages
-  from github.com (e.g. a PR page, a PR hovercard, or the "branches containing this commit" fragment). These requests
-  are made by your browser with your existing GitHub session, exactly as if you opened those pages yourself.
+- **Talks only to GitHub.** These requests are made by your browser with your existing GitHub session, exactly as if you
+  opened those pages yourself:
+  - **PR lists and tag-triggered Actions runs:** pages from github.com (e.g. a PR page, a PR hovercard, or the "branches
+    containing this commit" fragment), to show branch names.
+  - **Branch filter:** the repository's branch list, requested when you open "Filter by", and its Activity page, requested
+    when you use "Created by". These include branch names, dates, and the GitHub usernames of people who created or last
+    committed to a branch. They are used only to show the filter and its results.
+  - **File downloads:** the file you click to download. GitHub serves it from raw.githubusercontent.com.
 - **Stores only a short-lived cache** of branch names in your browser's `sessionStorage` for github.com
-  (expires after 10 minutes and is cleared when the tab closes).
+  (expires after 10 minutes and is cleared when the tab closes). Branch filter data, including usernames, is kept only in
+  the page's memory and is gone when you reload or close the page.
 - **Clipboard:** writes a branch/tag name to your clipboard only when you click a copy button. It never reads your clipboard.
 
 ## What GitUp does NOT do

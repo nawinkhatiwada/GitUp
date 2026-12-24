@@ -7,7 +7,7 @@ Nabin Khatiwada — https://github.com/nawinkhatiwada
 GitUp – Pro tools for GitHub
 
 ## Summary (≤132 chars)
-Copy PR base/head branches in one click, see branches on PR lists, and branch/tag chips in GitHub Actions.
+Copy PR branches in one click, filter branches by creator, see branches on PR lists and in Actions, and download files.
 
 ## Category
 Developer Tools
@@ -30,18 +30,26 @@ GITHUB ACTIONS
 • Branch names appear as compact chips under each run title, with a copy button.
 • Tag-triggered runs are highlighted as tags and show which branch the tag came from.
 
+BRANCHES
+• Filter branches by creator, last committer, last update or name prefix, on the Branches, Active, Stale and All pages.
+• Searches every page of branches, not just the ones on screen.
+
+FILES
+• Download any file straight from a repository's file list, without opening it first.
+
 PRIVACY FIRST
-• No tracking, no analytics, no external servers. GitUp only talks to github.com using your existing session.
+• No tracking, no analytics, no external servers. GitUp only talks to GitHub using your existing session.
 • No special permissions required.
 
 Open source under the MIT license: https://github.com/nawinkhatiwada/GitUp
 
 ## Single purpose (Privacy practices tab)
-Enhances github.com pages by displaying pull request and GitHub Actions branch/tag names with copy-to-clipboard buttons.
+Enhances github.com pages with quick access to repository information: showing, copying and filtering branch/tag names, and
+downloading files from repository file lists.
 
 ## Permission justification
-Host access (content script on https://github.com/*): needed to read branch/tag names on GitHub pages and add
-copy buttons. GitUp requests no other permissions.
+Host access (content script on https://github.com/*): needed to read branch/tag names and file links on
+GitHub pages and add copy, filter and download buttons. GitUp requests no other permissions.
 
 Remote code: No — all code is packaged in the extension.
 

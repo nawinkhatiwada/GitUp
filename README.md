@@ -69,7 +69,7 @@ Works in Chrome, Edge, Brave, Arc and other Chromium browsers.
 ## Privacy
 
 GitUp has **no tracking, no analytics and no servers**. It runs only on `https://github.com/*`, talks only to
-github.com using your existing session, and asks for no browser permissions. See the full
+GitHub using your existing session, and asks for no browser permissions. See the full
 [privacy policy](PRIVACY.md).
 
 ## Development
