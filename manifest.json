@@ -25,6 +25,7 @@
         "src/features/ref-copy.js",
         "src/features/file-download.js",
         "src/features/branch-filter.js",
+        "src/features/scroll-top.js",
         "src/main.js"
       ],
       "css": [
