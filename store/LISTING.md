@@ -37,6 +37,9 @@ BRANCHES
 FILES
 • Download any file straight from a repository's file list, without opening it first.
 
+EVERY PAGE
+• Jump back up long pull requests and pages with a floating scroll-to-top button.
+
 PRIVACY FIRST
 • No tracking, no analytics, no external servers. GitUp only talks to GitHub using your existing session.
 • No special permissions required.
