@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "GitUp – Pro tools for GitHub",
   "short_name": "GitUp",
-  "version": "1.4.0",
-  "description": "Copy PR branches in one click, filter branches by creator, see branches on PR lists and in Actions, and download files.",
+  "version": "1.5.0",
+  "description": "Copy branches in one click, see them on PR lists and in Actions, hide bot PRs, filter branches, download files, and scroll to top.",
   "homepage_url": "https://github.com/nawinkhatiwada/GitUp",
   "icons": {
     "16": "icons/icon16.png",

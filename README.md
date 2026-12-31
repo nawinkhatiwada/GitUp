@@ -5,8 +5,8 @@
 <h1 align="center">GitUp – Pro tools for GitHub</h1>
 
 <p align="center">
-  A tiny Chrome extension that makes github.com feel pro: see and copy PR branches everywhere, and get clean
-  branch/tag chips in GitHub Actions.
+  A tiny Chrome extension that makes github.com feel pro: copy branches in one click, see them on PR lists and in
+  Actions, hide bot PRs, filter branches, download files, and scroll to top.
 </p>
 
 <p align="center">
@@ -44,6 +44,9 @@
 ### Repo file lists
 - Every file in a repo's file list (root and any folder) gets a download button, so you can save it without opening
   the file first. It works on private repos too, using your existing session.
+
+### Branch and tag names
+- Every branch and tag in a repo's branch/tag picker has a copy button, and so does every tag on the **Tags** page.
 
 ### Branches page
 - A **Filter by** menu next to the title on the **Branches**, **Active**, **Stale** and **All** views filters by creator,

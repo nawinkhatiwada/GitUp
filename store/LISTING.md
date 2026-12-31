@@ -7,7 +7,7 @@ Nabin Khatiwada — https://github.com/nawinkhatiwada
 GitUp – Pro tools for GitHub
 
 ## Summary (≤132 chars)
-Copy PR branches in one click, filter branches by creator, see branches on PR lists and in Actions, and download files.
+Copy branches in one click, see them on PR lists and in Actions, hide bot PRs, filter branches, download files, and scroll to top.
 
 ## Category
 Developer Tools
@@ -31,7 +31,8 @@ GITHUB ACTIONS
 • Branch names appear as compact chips under each run title, with a copy button.
 • Tag-triggered runs are highlighted as tags and show which branch the tag came from.
 
-BRANCHES
+BRANCHES AND TAGS
+• Copy any branch or tag name from a repository's branch/tag picker, and tag names from the Tags page.
 • Filter branches by creator, last committer, last update or name prefix, on the Branches, Active, Stale and All pages.
 • Searches every page of branches, not just the ones on screen.
 
@@ -48,8 +49,8 @@ PRIVACY FIRST
 Open source under the MIT license: https://github.com/nawinkhatiwada/GitUp
 
 ## Single purpose (Privacy practices tab)
-Enhances github.com pages with quick access to repository information: showing, copying and filtering branch/tag names, filtering pull requests, and
-downloading files from repository file lists.
+Enhances github.com pages with quick access to repository information: showing, copying and filtering branch/tag names, filtering pull
+requests, and downloading files from repository file lists.
 
 ## Permission justification
 Host access (content script on https://github.com/*): needed to read branch/tag names and file links on
