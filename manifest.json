@@ -18,6 +18,15 @@
       ],
       "js": [
         "src/utils.js",
+        "src/features/pr-list-bots.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
         "src/branches.js",
         "src/features/pr-branches.js",
         "src/features/pr-list-branches.js",

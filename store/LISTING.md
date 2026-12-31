@@ -25,6 +25,7 @@ PULL REQUESTS
 PULL REQUEST LISTS
 • Every PR row shows its base ← head branches next to the checks status, with copy buttons.
 • Works on repository PR lists and your global /pulls dashboard, including private repos.
+• Bot pull requests (Dependabot, Renovate, GitHub Actions) are hidden by default; one click shows them again.
 
 GITHUB ACTIONS
 • Branch names appear as compact chips under each run title, with a copy button.
@@ -47,7 +48,7 @@ PRIVACY FIRST
 Open source under the MIT license: https://github.com/nawinkhatiwada/GitUp
 
 ## Single purpose (Privacy practices tab)
-Enhances github.com pages with quick access to repository information: showing, copying and filtering branch/tag names, and
+Enhances github.com pages with quick access to repository information: showing, copying and filtering branch/tag names, filtering pull requests, and
 downloading files from repository file lists.
 
 ## Permission justification

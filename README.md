@@ -31,6 +31,9 @@
 - Every row on `/owner/repo/pulls` and your global `/pulls` dashboard shows `<base> ← <head>` with copy buttons.
 - Works on private repos too. Branches are fetched from github.com with your existing session (4 at a time, cached for
   10 minutes per tab).
+- Pull requests from Dependabot, Renovate and GitHub Actions are hidden by default on a repo's list. Turn on
+  the **Bot PR** switch next to the Open/Closed tabs to show them; your choice is remembered. Searches you type and filtered
+  links are left as they are.
 
 ### GitHub Actions
 - **Runs list:** the branch or tag appears as a compact chip with a copy button under each run title.
@@ -83,6 +86,7 @@ src/utils.js                      icons, clipboard, toast, branch parsing helper
 src/branches.js                   PR base/head detection + branch chip rendering (shared)
 src/features/pr-branches.js       PR base/head bar
 src/features/pr-list-branches.js  base/head per row on PR lists
+src/features/pr-list-bots.js      hides bot PRs + "Bot PR" switch on repo PR lists
 src/features/actions-branches.js  Actions branch copy buttons
 src/features/branch-filter.js     "Filter by" on the Branches page
 src/features/scroll-top.js        floating scroll-to-top button

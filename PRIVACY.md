@@ -1,6 +1,6 @@
 # GitUp — Privacy Policy
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-31_
 
 GitUp is a browser extension that adds branch information, copy buttons, branch filters and file download buttons to
 github.com.
@@ -16,9 +16,10 @@ github.com.
     when you use "Created by". These include branch names, dates, and the GitHub usernames of people who created or last
     committed to a branch. They are used only to show the filter and its results.
   - **File downloads:** the file you click to download. GitHub serves it from raw.githubusercontent.com.
-- **Stores only a short-lived cache** of branch names in your browser's `sessionStorage` for github.com
+- **Keeps a short-lived cache** of branch names in your browser's `sessionStorage` for github.com
   (expires after 10 minutes and is cleared when the tab closes). Branch filter data, including usernames, is kept only in
   the page's memory and is gone when you reload or close the page.
+- **Remembers one setting:** whether you chose to show bot pull requests, in your browser's `localStorage` for github.com.
 - **Clipboard:** writes a branch/tag name to your clipboard only when you click a copy button. It never reads your clipboard.
 
 ## What GitUp does NOT do
