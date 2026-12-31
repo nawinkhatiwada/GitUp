@@ -28,7 +28,8 @@
 - Fork PRs show `user:branch`, but copying gives just `branch`, ready for `git checkout`.
 - An **Actions** tab next to **Checks** shows GitHub's run screen (jobs, graph, annotations) without leaving the pull
   request. Its workflow runs are listed on the left and the
-  selected one opens on the right; a run in progress refreshes by itself. An icon on the tab shows
+  selected one opens on the right; a run in progress refreshes by itself. Jobs with their step logs, Usage and the
+  Workflow file open there too. An icon on the tab shows
   whether the latest runs passed, failed or are still running.
 
 ### Pull request lists
@@ -36,7 +37,8 @@
 - Works on private repos too. Branches are fetched from github.com with your existing session (4 at a time, cached for
   10 minutes per tab).
 - Pull requests from Dependabot, Renovate and GitHub Actions are hidden by default on a repo's list. Turn on
-  the **Bot PR** switch next to the Open/Closed tabs to show them; your choice is remembered. Searches you type and filtered
+  the **Bot PR** switch next to the Open/Closed tabs to show them; your choice is remembered. While they're hidden,
+  the count on the list's **Pull requests** tab leaves them out too. Searches you type and filtered
   links are left as they are.
 
 ### GitHub Actions

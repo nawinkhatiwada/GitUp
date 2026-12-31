@@ -771,3 +771,96 @@ h4 + .gitup-row-branches {
 .gitup-pa-body streaming-graph-job { display: block; }
 .gitup-pa-body .PageLayout-header { margin-top: 0 !important; padding: 0 !important; }
 .gitup-pa-body .PageHeader-contextBar { display: none !important; } /* "← workflow name" */
+.gitup-pa-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  color: var(--fgColor-muted, #656d76);
+  background: none;
+  cursor: pointer;
+}
+.gitup-pa-back:hover { color: var(--fgColor-default, #1f2328); background: var(--bgColor-neutral-muted, rgba(129, 139, 152, 0.15)); }
+.gitup-pa-body[aria-busy="true"] { opacity: 0.5; transition: opacity 0.15s 0.15s; }
+/* Job steps and logs. GitHub's log search needs its own script. */
+.gitup-pa-body .CheckRun-search,
+.gitup-pa-body .uxr_CheckRun-search { display: none !important; }
+.gitup-pa-fold > summary { cursor: pointer; list-style: none; }
+.gitup-pa-fold > summary::-webkit-details-marker { display: none; }
+.gitup-pa-step { margin: 0 8px; scroll-margin-top: 90px; }
+.gitup-pa-step > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 6px;
+}
+.gitup-pa-step > summary::before,
+.gitup-pa-log summary .gitup-pa-code::before {
+  content: "\25B8";
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  color: var(--fgColor-muted, #656d76);
+}
+.gitup-pa-step[open] > summary::before,
+.gitup-pa-log details[open] > summary .gitup-pa-code::before { content: "\25BE"; }
+.gitup-pa-step > summary:hover,
+.gitup-pa-step[open] > summary { background: var(--bgColor-neutral-muted, rgba(129, 139, 152, 0.15)); }
+.gitup-pa-step > summary .gitup-pa-icon { margin-top: 0; }
+.gitup-pa-step-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gitup-pa-log {
+  padding: 8px 0;
+  font: 12px/20px var(--fontStack-monospace, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+.gitup-pa-line { display: flex; }
+.gitup-pa-line:hover { background: var(--bgColor-neutral-muted, rgba(129, 139, 152, 0.15)); }
+.gitup-pa-num {
+  flex: 0 0 44px;
+  margin-right: 12px;
+  text-align: right;
+  color: var(--fgColor-muted, #656d76);
+  user-select: none;
+}
+.gitup-pa-code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gitup-pa-line--error { background: var(--bgColor-danger-muted, #ffebe9); }
+.gitup-pa-line--warning { background: var(--bgColor-attention-muted, #fff8c5); }
+.gitup-pa-line--command { color: var(--fgColor-accent, #0969da); }
+.gitup-pa-line--debug { color: var(--fgColor-done, #8250df); }
+.gitup-pa-line--section { color: var(--fgColor-success, #1a7f37); }
+.gitup-ansi-bold { font-weight: 600; }
+.gitup-ansi-black,
+.gitup-ansi-white { color: var(--fgColor-muted, #656d76); }
+.gitup-ansi-red { color: var(--fgColor-danger, #d1242f); }
+.gitup-ansi-green { color: var(--fgColor-success, #1a7f37); }
+.gitup-ansi-yellow { color: var(--fgColor-attention, #9a6700); }
+.gitup-ansi-blue { color: var(--fgColor-accent, #0969da); }
+.gitup-ansi-magenta { color: var(--fgColor-done, #8250df); }
+.gitup-ansi-cyan { color: var(--color-ansi-cyan, #1b7c83); }
+
+/* ---- Pull request list: count without bots on the repo's "Pull requests" tab ---- */
+[data-gitup-pr-count="pending"] :is(a[data-tab-item="pull-requests"] [data-component="CounterLabel"], #pull-requests-tab .Counter) {
+  color: transparent !important;
+}
+[data-gitup-pr-count="ready"] :is(a[data-tab-item="pull-requests"] [data-component="CounterLabel"], #pull-requests-tab .Counter) {
+  font-size: 0 !important;
+}
+[data-gitup-pr-count="ready"] :is(a[data-tab-item="pull-requests"] [data-component="CounterLabel"], #pull-requests-tab .Counter)::after {
+  content: var(--gitup-pr-count);
+  font-size: 12px;
+}
+/* The same for screen readers, which get the count from a hidden copy. */
+[data-gitup-pr-count="ready"] a[data-tab-item="pull-requests"] [data-component="CounterLabel"] + span { display: none; }
+[data-gitup-pr-count="ready"] a[data-tab-item="pull-requests"] [data-component="counter"]::after {
+  content: var(--gitup-pr-count-label);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

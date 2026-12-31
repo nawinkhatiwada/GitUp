@@ -92,24 +92,85 @@
     return b;
   }
 
-  /** The "Closed" tab above the list: "Closed 12", or "12 Closed" in GitHub's older layout. */
-  function closedTab() {
-    const root = document.querySelector('main') || document.body;
+  /** A tab above the list, "open" or "closed": "Closed 12", or "12 Closed" in GitHub's older layout. */
+  function stateTab(name) {
+    const root = document.querySelector('main') || document.documentElement; // <body> may not be there yet
+    const label = new RegExp(`^\\s*(?:[\\d,.]+k?\\s+)?${name}`, 'i');
     return [...root.querySelectorAll('a[href*="/pulls?"]')].find(
-      (a) => /^\s*(?:[\d,.]+k?\s+)?closed/i.test(a.textContent) && a.getClientRects().length > 0
+      (a) => label.test(a.textContent) && a.getClientRects().length > 0
     );
   }
+
+  // ---- count on the repo's "Pull requests" tab ------------------------------
+  // GitHub always counts bots there. While they're hidden, show the list's own "Open" count instead.
+  // styles.css draws it over GitHub's number, so it's right from the first paint and React isn't disturbed.
+  const COUNT = 'data-gitup-pr-count'; // on <html>: "ready", or "pending" while the number isn't known
+  const PENDING_MS = 3000; // then show GitHub's number after all
+  let seenUrl = null;
+  let seenRoot = null; // <html> can be replaced while the page starts loading
+  let gaveUp = false;
+
+  /** The whole list without bots: not narrowed by a label, an author or typed words. */
+  const isWholeList = (list) =>
+    isHiding(list) &&
+    list.every((t) => isExclusion(t) || /^(is:(pr|open|closed)|state:(open|closed)|sort:\S+)$/i.test(t));
+
+  function openCount() {
+    const tab = stateTab('open');
+    // Right after a switch, the tab can still be the old list's.
+    if (!tab || !isWholeList(tokens(new URL(tab.href).searchParams.get('q') || ''))) return null;
+    return tab.textContent.match(/\d[\d,.]*k?/i)?.[0] || null;
+  }
+
+  function syncCount() {
+    const root = document.documentElement;
+    if (!root) return;
+    seenRoot = root;
+    if (location.href !== seenUrl) {
+      seenUrl = location.href;
+      gaveUp = false;
+      setTimeout(() => {
+        gaveUp = true;
+        if (seenRoot.getAttribute(COUNT) === 'pending') seenRoot.removeAttribute(COUNT);
+      }, PENDING_MS);
+    }
+    const redirecting = !showPref && !location.search; // the plain list can show briefly before redirect()
+    if (!LIST_PATH.test(location.pathname) || !(redirecting || isWholeList(currentTokens()))) {
+      root.removeAttribute(COUNT);
+      return;
+    }
+    const key = `gitup:pr-count:${location.pathname.replace(/\/$/, '').toLowerCase()}`;
+    let count = openCount();
+    try {
+      if (count) sessionStorage.setItem(key, count);
+      else count = sessionStorage.getItem(key); // from the last visit, until the list is here
+    } catch {}
+    if (count) {
+      root.style.setProperty('--gitup-pr-count', `"${count}"`);
+      root.style.setProperty('--gitup-pr-count-label', `" (${count})"`);
+    }
+    const value = count ? 'ready' : gaveUp ? null : 'pending';
+    if (!value) root.removeAttribute(COUNT);
+    else if (root.getAttribute(COUNT) !== value) root.setAttribute(COUNT, value);
+  }
+
+  // Runs before the next paint, unlike main.js's throttled pass. That one picks up later changes.
+  new MutationObserver(() => {
+    const root = document.documentElement;
+    if (location.href !== seenUrl || root !== seenRoot || root?.getAttribute(COUNT) === 'pending') syncCount();
+  }).observe(document, { childList: true, subtree: true });
 
   G.prListBots = {
     matches: () => true, // also cleans up after leaving the list
     run() {
       if (redirect()) return;
+      syncCount();
       const list = currentTokens();
       // An explicit author already decides whether bots show, and adding
       // exclusions to an "a OR b" search would only apply to its last part.
       const applies =
         LIST_PATH.test(location.pathname) && !list.some((t) => /^author:/i.test(t) || /^OR$/i.test(t));
-      const tab = applies ? closedTab() : null;
+      const tab = applies ? stateTab('closed') : null;
 
       // Pages restored from Turbo's cache hold a copy of the button without its click handler.
       for (const old of document.querySelectorAll('.gitup-bots-btn')) if (old !== btn || !tab) old.remove();
@@ -128,5 +189,6 @@
     btn?.setAttribute('aria-checked', String(!isHiding(currentTokens())));
   });
 
+  syncCount();
   redirect();
 })();
