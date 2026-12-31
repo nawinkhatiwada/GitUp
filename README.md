@@ -26,6 +26,10 @@
 ### Pull requests
 - A bar under the PR title showing `INTO <base> ← FROM <head>`, each with a one-click copy button.
 - Fork PRs show `user:branch`, but copying gives just `branch`, ready for `git checkout`.
+- An **Actions** tab next to **Checks** shows GitHub's run screen (jobs, graph, annotations) without leaving the pull
+  request. Its workflow runs are listed on the left and the
+  selected one opens on the right; a run in progress refreshes by itself. An icon on the tab shows
+  whether the latest runs passed, failed or are still running.
 
 ### Pull request lists
 - Every row on `/owner/repo/pulls` and your global `/pulls` dashboard shows `<base> ← <head>` with copy buttons.
@@ -88,6 +92,7 @@ manifest.json                     MV3 manifest (no permissions needed)
 src/utils.js                      icons, clipboard, toast, branch parsing helpers
 src/branches.js                   PR base/head detection + branch chip rendering (shared)
 src/features/pr-branches.js       PR base/head bar
+src/features/pr-actions.js        "Actions" tab with this PR's run screen
 src/features/pr-list-branches.js  base/head per row on PR lists
 src/features/pr-list-bots.js      hides bot PRs + "Bot PR" switch on repo PR lists
 src/features/actions-branches.js  Actions branch copy buttons

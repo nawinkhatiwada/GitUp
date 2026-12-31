@@ -12,9 +12,16 @@
   const PREF = 'gitup:show-bot-prs';
 
   let showPref = false;
-  try {
-    showPref = localStorage.getItem(PREF) === '1';
-  } catch {}
+  function readPref() {
+    try {
+      showPref = localStorage.getItem(PREF) === '1';
+    } catch {}
+  }
+  readPref();
+  // The switch was used in another tab.
+  window.addEventListener('storage', (e) => {
+    if (e.key === PREF || e.key === null) readPref();
+  });
 
   function savePref(show) {
     showPref = show;
@@ -30,10 +37,10 @@
   const currentTokens = () => tokens(new URLSearchParams(location.search).get('q') ?? DEFAULT_QUERY);
 
   /** URL of this list with bots hidden or shown; the rest of the search is kept. */
-  function urlFor(list, show) {
+  function urlFor(list, show, path = location.pathname) {
     const rest = list.filter((t) => !isExclusion(t));
     const q = (show ? rest : [...rest, ...EXCLUDE]).join(' ');
-    return `${location.pathname}?${new URLSearchParams({ q })}`;
+    return `${path}?${new URLSearchParams({ q })}`;
   }
 
   /** Only the plain list is redirected; a typed search or filtered link is left alone. */
@@ -42,6 +49,20 @@
     location.replace(urlFor(currentTokens(), false) + location.hash);
     return true;
   }
+
+  // Links to the plain list, like the repo's "Pull requests" tab, would show it with bots and then
+  // reload it without them. Point the link at the filtered list just before GitHub handles the click.
+  window.addEventListener(
+    'click',
+    (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (showPref || !a || a.origin !== location.origin || a.search || !LIST_PATH.test(a.pathname)) return;
+      const href = a.getAttribute('href');
+      a.setAttribute('href', urlFor(tokens(DEFAULT_QUERY), false, a.pathname) + a.hash);
+      setTimeout(() => a.setAttribute('href', href)); // the switch may change before the next click
+    },
+    true
+  );
 
   // ---- toggle --------------------------------------------------------------
   let btn = null;
@@ -102,7 +123,9 @@
 
   // Back/forward can restore the page as it was left, with the switch already moved.
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) btn?.setAttribute('aria-checked', String(!isHiding(currentTokens())));
+    if (!e.persisted) return;
+    readPref();
+    btn?.setAttribute('aria-checked', String(!isHiding(currentTokens())));
   });
 
   redirect();

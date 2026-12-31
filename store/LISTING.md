@@ -21,6 +21,7 @@ GitUp makes github.com feel like a pro tool — small, fast improvements for the
 PULL REQUESTS
 • See "into <base> ← from <head>" right under the PR title, each with a one-click copy button.
 • Fork PRs show "user:branch" but copy just the branch name — ready for git checkout.
+• An Actions tab shows the workflow runs of the pull request you're viewing: jobs, graph and live status.
 
 PULL REQUEST LISTS
 • Every PR row shows its base ← head branches next to the checks status, with copy buttons.

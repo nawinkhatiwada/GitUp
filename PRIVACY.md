@@ -12,6 +12,11 @@ github.com.
   opened those pages yourself:
   - **PR lists and tag-triggered Actions runs:** pages from github.com (e.g. a PR page, a PR hovercard, or the "branches
     containing this commit" fragment), to show branch names.
+  - **Pull request Actions tab:** the pull request's Commits page and the repository's Actions page for its branch, requested
+    when you open a pull request, to list its workflow runs. The page of the run you
+    are viewing is requested when you open the tab, and again every 15 seconds while it is in progress. While any
+    run is in progress, the list is also refreshed every 30 seconds. These include the GitHub usernames of people who started a run.
+    They are kept only in the page's memory.
   - **Branch filter:** the repository's branch list, requested when you open "Filter by", and its Activity page, requested
     when you use "Created by". These include branch names, dates, and the GitHub usernames of people who created or last
     committed to a branch. They are used only to show the filter and its results.

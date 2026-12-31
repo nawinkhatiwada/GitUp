@@ -29,6 +29,7 @@
       "js": [
         "src/branches.js",
         "src/features/pr-branches.js",
+        "src/features/pr-actions.js",
         "src/features/pr-list-branches.js",
         "src/features/actions-branches.js",
         "src/features/ref-copy.js",

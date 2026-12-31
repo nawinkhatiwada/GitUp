@@ -619,3 +619,155 @@ h4 + .gitup-row-branches {
   outline: 2px solid var(--focus-outlineColor, #0969da);
   outline-offset: 2px;
 }
+
+/* ---- Pull request: "Actions" tab ---------------------------------------- */
+.gitup-pa-tab { cursor: pointer; }
+.gitup-pa-tab-icon {
+  display: inline-flex;
+  margin-right: 8px;
+  vertical-align: text-bottom;
+  color: var(--fgColor-muted, #656d76);
+}
+.gitup-pa-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  background: var(--bgColor-neutral-muted, rgba(129, 139, 152, 0.15));
+}
+.gitup-pa-count[hidden] { display: none; }
+[data-gitup-pa-open] ~ :not(.gitup-pa-panel) { display: none !important; }
+.gitup-pa-panel {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 8px 0 16px;
+  font-size: 14px;
+  color: var(--fgColor-default, #1f2328);
+}
+.gitup-pa-side {
+  flex: 0 0 300px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--borderColor-default, #d0d7de);
+  border-radius: 6px;
+}
+.gitup-pa-body { flex: 1; min-width: 0; }
+.gitup-pa-head {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bgColor-muted, #f6f8fa);
+}
+.gitup-pa-refresh {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--fgColor-accent, #0969da);
+  background: none;
+  cursor: pointer;
+}
+.gitup-pa-refresh:hover { text-decoration: underline; }
+.gitup-pa-refresh:disabled {
+  color: var(--fgColor-muted, #656d76);
+  text-decoration: none;
+  cursor: default;
+}
+.gitup-pa-list {
+  max-height: 75vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.gitup-pa-run {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--borderColor-muted, #d8dee4);
+}
+.gitup-pa-run:hover { background: var(--bgColor-muted, #f6f8fa); }
+.gitup-pa-run:has([aria-current]) {
+  background: var(--bgColor-accent-muted, #ddf4ff);
+  box-shadow: inset 3px 0 0 var(--borderColor-accent-emphasis, #0969da);
+}
+.gitup-pa-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.gitup-pa-pick {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.gitup-pa-pick::after { content: ""; position: absolute; inset: 0; } /* the whole row is clickable */
+.gitup-pa-pick:focus-visible { outline: none; }
+.gitup-pa-pick:focus-visible::after {
+  outline: 2px solid var(--focus-outlineColor, #0969da);
+  outline-offset: -2px;
+}
+.gitup-pa-run .gitup-copy-btn { position: relative; z-index: 1; }
+.gitup-pa-meta { font-size: 12px; overflow-wrap: anywhere; color: var(--fgColor-muted, #656d76); }
+.gitup-pa-icon { display: inline-flex; flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.gitup-pa-icon svg { width: 16px; height: 16px; }
+.gitup-pa-tab .gitup-pa-icon { margin: 0 0 0 6px; vertical-align: text-bottom; }
+.gitup-pa-icon--check { color: var(--fgColor-success, #1a7f37); }
+.gitup-pa-icon--x { color: var(--fgColor-danger, #d1242f); }
+.gitup-pa-icon--dot { color: var(--fgColor-attention, #9a6700); }
+.gitup-pa-icon--skip { color: var(--fgColor-muted, #656d76); }
+.gitup-pa-icon--spinner {
+  box-sizing: border-box;
+  border: 2px solid var(--borderColor-attention-muted, rgba(212, 167, 44, 0.4));
+  border-top-color: var(--fgColor-attention, #9a6700);
+  border-radius: 50%;
+  animation: gitup-pa-spin 1s linear infinite;
+}
+@keyframes gitup-pa-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .gitup-pa-icon--spinner { animation: none; }
+}
+.gitup-pa-more { display: block; padding: 10px 12px; font-size: 12px; border-top: 1px solid var(--borderColor-muted, #d8dee4); }
+@media (max-width: 1011px) {
+  .gitup-pa-panel { flex-direction: column; }
+  .gitup-pa-side,
+  .gitup-pa-body { flex: none; width: 100%; }
+  .gitup-pa-list { max-height: 40vh; }
+}
+.gitup-pa-note { margin: 0; padding: 24px 16px; text-align: center; color: var(--fgColor-muted, #656d76); }
+/* GitHub's graph script normally reveals, pans and zooms the graph. Show it and let it scroll instead. */
+.gitup-pa-body .visual-graph { opacity: 1 !important; overflow-x: auto; }
+.gitup-pa-body .WorkflowGraph { overflow-y: auto !important; }
+.gitup-pa-body action-graph [data-target="action-graph.zoomFit"],
+.gitup-pa-body action-graph .ButtonGroup { display: none !important; }
+/* The run list already takes a column, so give GitHub's job list less room. */
+.gitup-pa-body .PageLayout { margin: 0 !important; }
+.gitup-pa-body .PageLayout-pane { width: 100% !important; }
+@media (min-width: 768px) {
+  .gitup-pa-body .PageLayout-columns { grid-template-columns: 216px minmax(0, 1fr) !important; }
+}
+.gitup-pa-body streaming-graph-job { display: block; }
+.gitup-pa-body .PageLayout-header { margin-top: 0 !important; padding: 0 !important; }
+.gitup-pa-body .PageHeader-contextBar { display: none !important; } /* "← workflow name" */
